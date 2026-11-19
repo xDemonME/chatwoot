@@ -5,8 +5,8 @@ class MessageReaction < ApplicationRecord
   belongs_to :message
   belongs_to :sender, polymorphic: true, optional: true
 
-  enum direction: { incoming: 0, outgoing: 1 }
-  enum status: { active: 0, removed: 1 }
+  enum :direction, { incoming: 0, outgoing: 1 }
+  enum :status, { active: 0, removed: 1 }
 
   validates :direction, :status, :external_message_id, presence: true
   validates :actor_external_id, presence: true, unless: -> { sender.present? }
