@@ -9,4 +9,4 @@ json.attachments resource.attachments.map(&:push_event_data) if resource.attachm
 
 active_reactions = resource.active_reactions
 json.reactions active_reactions.map(&:push_event_data) if active_reactions.present?
-json.sender resource.sender.push_event_data if resource.sender
+json.sender resource.widget_sender_data if resource.sender
